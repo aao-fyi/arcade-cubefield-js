@@ -367,10 +367,10 @@ function animate() {
       } else {
         // Arrow key input
         if (leftArrow) {
-          xSpeed += 0.02 * rate;
+          xSpeed += 0.003 * rate;
         }
         if (rightArrow) {
-          xSpeed -= 0.02 * rate;
+          xSpeed -= 0.003 * rate;
         }
       }
       // Horizontal speed limits
