@@ -1,35 +1,43 @@
 {{ define "main" }}
   <button class="newGame" id="newGame" type="button" onclick="gameReset()">New Game</button>
   <div class="score" id="score">0.0</div>
-  <div class="highscore">Highscore:<br><span id="highScore">15.0</span></div>
-  <div class="instr">Use the left and right arrow keys to dodge the cubes.<br>See how far you can get without hitting any cubes.<br>Press P to pause.</div>
-  <div class="info" id="info">
-    <h2>Cubefield JS</h2>
-    <br>Powered by Three.JS (Credit to Mr. Doob)<br>Credit to Cubefield creator, Max Abernethy of flecko.net
+  <div class="highscore ms-5 z-3">Highscore:<br><span id="highScore">15.0</span></div>
+  <div class="instr d-none d-sm-block">Use the left and right arrow keys to dodge the cubes.<br>See how far you can get without hitting any cubes.<br>Press P to pause.</div>
+  <div class="z-3 text-center mt-5 pt-5 position-absolute w-100" id="info">
+    <h1>Cubefield JS</h1>
+    <p>Original flash game created by Max Abernethy.</p>
+    <p>This project is a fork of Chris Hayes's JavaScript port.</p>
   </div>
-  <div class="settings settingsVis" id="settings">
-    <div style="margin:0 auto;height:150px;width:100%;max-width:1398px">
-        <div class="group" id="difficulty">
+
+  <div class="settings settingsVis position-absolute z-3 w-100 text-center" id="settings">
+    <div style="margin:0 auto;height:150px;width:100%;max-width:1398px" class="row row-cols-3 g-5">
+        <div class="col" id="difficulty">
           <h3>Difficulty</h3>
-          <div class="select focus" onmousedown="updateDiff(0)" style="background-color:rgb(64, 167, 175)">Rookie</div>
-          <div class="select" onmousedown="updateDiff(1)" style="background-color:rgb(118, 57, 170)">Skilled</div>
-          <div class="select" onmousedown="updateDiff(2)" style="background-color:rgb(159, 40, 90)">Master</div>
+          <div class="row row-cols-1 row-cols-lg-3">
+            <btn class="col btn select focus" onmousedown="updateDiff(0)" style="background-color:rgb(64, 167, 175)">Easy</btn>
+            <btn class="col btn select" onmousedown="updateDiff(1)" style="background-color:rgb(118, 57, 170)">Medium</btn>
+            <btn class="col btn select" onmousedown="updateDiff(2)" style="background-color:rgb(159, 40, 90)">Hard</btn>
+          </div>
         </div>
-        <div class="group" id="camera">
+        <div class="col" id="camera">
           <h3>Camera</h3>
-          <div class="select focus" onmousedown="updateCam(0)" style="background-color:rgb(64, 167, 175)">Hawk</div>
-          <div class="select" onmousedown="updateCam(1)" style="background-color:rgb(118, 57, 170)">Chase</div>
-          <div class="select" onmousedown="updateCam(2)" style="background-color:rgb(159, 40, 90)">1st person</div>
+          <div class="row row-cols-1 row-cols-lg-3">
+            <btn class="col btn select focus" onmousedown="updateCam(0)" style="background-color:rgb(64, 167, 175)">Hawk</btn>
+            <btn class="col btn select" onmousedown="updateCam(1)" style="background-color:rgb(118, 57, 170)">Chase</btn>
+            <btn class="col btn select" onmousedown="updateCam(2)" style="background-color:rgb(159, 40, 90)">POV</btn>
+          </div>
         </div>
-        <div class="group" id="block">
+        <div class="col" id="block">
           <h3>Blocks</h3>
-          <div class="select focus" onmousedown="updateBlock(0)" style="background-color:rgb(64, 167, 175)">Normal</div>
-          <div class="select" onmousedown="updateBlock(1)" style="background-color:rgb(118, 57, 170)">Falling</div>
-          <div class="select" onmousedown="updateBlock(2)" style="background-color:rgb(159, 40, 90)">Pop up</div>
-        </div>
+          <div class="row row-cols-1 row-cols-lg-3">
+            <btn class="col btn select focus" onmousedown="updateBlock(0)" style="background-color:rgb(64, 167, 175)">Normal</btn>
+            <btn class="col btn select" onmousedown="updateBlock(1)" style="background-color:rgb(118, 57, 170)">Falling</btn>
+            <btn class="col btn select" onmousedown="updateBlock(2)" style="background-color:rgb(159, 40, 90)">Pop-up</btn>
+          </div>
         </div>
     </div>
   </div>
+
   <div class="pause" id="pause">
     <h3>PAUSE</h3>
     <div class="menu" onmousedown="returnToMenu()">Return to Menu</div>
