@@ -136,7 +136,7 @@ function init() {
 
   // init ui
 	uiScore.style.visibility = "hidden";
-  document.getElementById("highScore").innerHTML = (Math.floor(getCookie() / 100) / 10).toString();
+  document.getElementById("highScore").innerHTML = (Math.floor(getHighscore() / 100) / 10).toString();
 
   setPreGame();
 }
@@ -598,35 +598,23 @@ function updateBlock( target ) {
     for( var c of mCubes ) c.reset( stnBlock, false, stnDiff );
 }
 
-// --- COOKIE highscore logging -----------------------------------------------
+// --- Local storage highscore logging -----------------------------------------------
 
 // Log highscore
 function logHighscore() {
-	if( totalElapse > parseInt(getCookie()) || getCookie() == "" ) {
-		setCookie( totalElapse );
-		uiHScore.innerHTML = (Math.floor(totalElapse / 100) / 10).toString();
-	}else {
-		uiHScore.innerHTML = (Math.floor(getCookie() / 100) / 10).toString();
-	}
-}
-
-// Set highscore cookie
-function setCookie(score) {
-    document.cookie = "highscore=" + score.toString() + "; ";
-}
-
-// Get highscore cookie
-function getCookie() {
-  var name = "highscore=";
-  var ca = document.cookie.split(';');
-  for (var i=0; i<ca.length; i++) {
-    var c = ca[i];
-    while (c.charAt(0)==' ') {
-      c = c.substring( 1 );
-    }
-    if (c.indexOf(name) == 0) {
-      return c.substring(name.length, c.length);
-    }
+  if( totalElapse > parseInt(getHighscore()) || getHighscore() == "" ) {
+    localStorage.setItem("highscore", totalElapse);
+    uiHScore.innerHTML = (Math.floor(totalElapse / 100) / 10).toString();
+  }else {
+    uiHScore.innerHTML = (Math.floor(getHighscore() / 100) / 10).toString();
   }
-  return "";
+}
+
+// Get highscore
+function getHighscore() {
+  if (localStorage.getItem("highscore") === null) {
+    return "";
+  } else {
+    return localStorage.getItem("highscore");
+  }
 }
