@@ -1,7 +1,6 @@
 * {
   margin: 0;
   padding: 0;
-  font-family: "Arial";
 }
 body {
   height: 100vh;
@@ -54,9 +53,6 @@ canvas {
 }
 .highscore {
   position: absolute;
-  z-index: 3;
-  width: 300px;
-  left: 30px;
   top: 50px;
   text-align: center;
   color: #6d6d6d;
@@ -71,24 +67,11 @@ canvas {
   text-align: right;
   color: #6d6d6d;
 }
-.info {
-  position: absolute;
-  z-index: 3;
-  width: 660px;
-  left: calc( 50% - 330px);
-  top: calc( 50% - 270px );
-  text-align: center;
-  font-size: 1.4em;
-}
 .settings {
-  position: absolute;
-  z-index: 3;
-  width: 100%;
   bottom: 0;
   background-color: rgba( 0, 0, 0, 0.2 );
   opacity: 0;
   height: 0;
-  text-align: center;
   -webkit-transition: opacity 1500ms, height 1500ms;
   transition: opacity 1500ms, height 1500ms;
 }
@@ -112,21 +95,8 @@ canvas {
   font-size: 1.4em;
   font-weight: 100;
 }
-.select {
-  width: 100px;
-  height: 30px;
-  line-height: 30px;
-  float: left;
-  cursor: pointer;
-  opacity: 0.5;
-  border: 1px solid rgba(0,0,0,0);
-}
-.select:hover {
-  opacity: 1;
-}
 .focus {
-  opacity: 1;
-  border: 1px solid white;
+  border: 1px solid white !important;
 }
 .pause {
   position: absolute;
