@@ -26,7 +26,7 @@ var edgeMaterials = [ new THREE.MeshBasicMaterial({ color: 0x000000 }),
                       new THREE.MeshBasicMaterial({ color: 0x000000 }),
                       new THREE.MeshBasicMaterial({ color: 0xffffff })
                     ];
-var cubeGeo = new THREE.BoxBufferGeometry( 0.1, 0.12, 0.05 );
+var cubeGeo = new THREE.BoxGeometry( 0.1, 0.12, 0.05 );
 
 // CUBE CLASS
 class Cube {

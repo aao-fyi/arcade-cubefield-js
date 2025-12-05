@@ -77,7 +77,7 @@ function init() {
   camera.position.set(0, 0.25, 2.0);
 
 	// Ground plane
-	var planeGeo = new THREE.PlaneBufferGeometry(300, 75, 20);
+	var planeGeo = new THREE.PlaneGeometry(300, 75, 20);
 	plane = new THREE.Mesh(planeGeo, new THREE.MeshStandardMaterial({ color: 0xffffff }));
   plane.receiveShadow = true;
 	plane.rotation.x += -0.5 * Math.PI;
@@ -90,21 +90,30 @@ function init() {
   }
 
 	// Player triangle
-	var triGeo = new THREE.Geometry();
+	var triGeo = new THREE.BufferGeometry();
 
-  // player triangle - vectors
-	triGeo.vertices.push(
-		new THREE.Vector3(  0.000, 0.000, -0.150 ),
-		new THREE.Vector3( -0.017, 0.000,  0.040 ),
-		new THREE.Vector3(  0.017, 0.000,  0.040 ),
-		new THREE.Vector3(  0.000, 0.013,  0.020 )
-	);
-    // player triangle - push faces
-	triGeo.faces.push( new THREE.Face3( 3, 0, 1 ) );
-	triGeo.faces.push( new THREE.Face3( 1, 2, 3 ) );
-	triGeo.faces.push( new THREE.Face3( 2, 0, 3 ) );
+	// Player triangle - vector points
+    let triGeoP = [
+      new THREE.Vector3(  0.017, 0.000,  0.040 ), // c
+      new THREE.Vector3( -0.017, 0.000,  0.040 ), // b
+      new THREE.Vector3(  0.000, 0.000, -0.150 ), // a
+
+      new THREE.Vector3(  0.000, 0.000, -0.150 ), // a
+      new THREE.Vector3(  0.000, 0.013,  0.020 ), // d
+      new THREE.Vector3(  0.017, 0.000,  0.040 ), // c
+
+      new THREE.Vector3( -0.017, 0.000,  0.040 ), // b
+      new THREE.Vector3(  0.000, 0.013,  0.020 ), // d
+      new THREE.Vector3(  0.000, 0.000, -0.150 ), // a
+
+      new THREE.Vector3(  0.017, 0.000,  0.040 ), // c
+      new THREE.Vector3(  0.000, 0.013,  0.020 ), // d
+      new THREE.Vector3( -0.017, 0.000,  0.040 ), // b
+    ];
+    triGeo.setFromPoints(triGeoP);
+
 	triangle = new THREE.Mesh(triGeo, new THREE.MeshBasicMaterial({ color: 0x646464 }));
-  triangle.castShadow = true;
+	triangle.castShadow = true;
 	triangle.position.y = -2.0;
 	scene.add(triangle);
 
