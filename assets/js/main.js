@@ -21,7 +21,6 @@ var rotStart = 0;
 var mCubes;     // array of Cube objects
 // settings
 var stnDiff = 0;    // difficulty   { rookie,   skilled,    master }
-var stnBounce = 0;  // bounce       { none,     some,       too much }
 var stnCam = 0;     // camera       { hawk,     chase,      1st person }
 var stnBlock = 0;   // blocks       { normal,   falling,    pop up }
 // UI
@@ -463,7 +462,7 @@ function updateStars() {
 // UPDATE cubes
 function updateCubes(rate, levelSpeed) {
 	for (var c of mCubes) {
-    var collision = c.update(rate, levelSpeed, triangle, levelBreak, level, stnBounce, stnBlock, stnDiff );
+    var collision = c.update(rate, levelSpeed, triangle, levelBreak, level, stnBlock, stnDiff );
     if (phase == 1 && collision) {
       logHighscore();
       phase = -1;
@@ -580,15 +579,6 @@ function updateDiff (target) {
     opt[ target ].classList.add( "focus" );
 }
 
-// Bounce settings click event
-function updateBounce( target ) {
-    stnBounce = target;
-    var opt = document.getElementById( "bounce" ).getElementsByClassName( "select" );
-    for( var k = 0; k < 3; k++ )
-        opt[ k ].classList.remove( "focus" );
-    opt[ target ].classList.add( "focus" );
-    
-}
 // camera settings click event
 function updateCam( target ) {
     stnCam = target;
@@ -606,7 +596,6 @@ function updateBlock( target ) {
         opt[ k ].classList.remove( "focus" );
     opt[ target ].classList.add( "focus" );
     for( var c of mCubes ) c.reset( stnBlock, false, stnDiff );
-    document.getElementById( "bounce" ).style.opacity = target > 0 ? "1.0" : "0.0";
 }
 
 // --- COOKIE highscore logging -----------------------------------------------

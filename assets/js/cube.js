@@ -55,7 +55,7 @@ class Cube {
     this.opacity = 0.0;
   }
 
-  update (rate, levelSpeed, triangle, levelBreak, level, bounce, block, diff) {
+  update (rate, levelSpeed, triangle, levelBreak, level, block, diff) {
     // Update position
     if (this.mesh.position.z > triangle.position.z - Math.pow(levelSpeed, 1.2) * 150) {
       this.ySpeed += 0.005 * rate * ( phase == -1 ? 3.0 : 1.0 );
@@ -63,7 +63,7 @@ class Cube {
     }
 
     if (this.mesh.position.y < 0.06 && !this.fromBelow) {
-      this.ySpeed *= -0.4 * bounce;
+      this.ySpeed = 0;
       this.mesh.position.y = ( this.mesh.position.y - 0.06 ) * -1 + 0.06;
     } else if (this.fromBelow && this.mesh.position.y > 0.06) {
       this.fromBelow = false;
