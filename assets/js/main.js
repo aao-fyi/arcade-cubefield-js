@@ -146,9 +146,11 @@ function initStars() {
   stars = [];
 
   // Texture/material
-  var texture = new THREE.TextureLoader().load('assets/images/star.png');
+  const starImg = document.getElementById("starImg");
+  var texture = new THREE.Texture(starImg);
+  texture.needsUpdate = true;
   var material = new THREE.MeshBasicMaterial({ map: texture });
-  var geo = new THREE.BoxBufferGeometry(.5, .5, .1);
+  var geo = new THREE.BoxGeometry(.5, .5, .1);
 
   // Build stars
   for (var i = 0; i < 10; i++) {
